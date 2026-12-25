@@ -2,7 +2,7 @@
 
 The Windows desktop client for a longform social media platform: users and tiers, posts and collections of posts, threaded remarks, reactions and notifications.
 
-The front end was later rewritten as a SolidJS and TypeScript web client, which is where the work continued and improved: typed store, context and component layers. That version is in [SolidTS_Client](https://github.com/Zyadelb/SolidTS_Client)-.
+The front end was later rewritten as a SolidJS and TypeScript web client, which is where the work continued and improved: typed store, context and component layers. That version is in [SolidTS_Client](https://github.com/Zyadelb/SolidTS_Client).
 
 ## Status
 
