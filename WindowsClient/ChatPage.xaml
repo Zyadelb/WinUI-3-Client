@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="WindowsClient.ChatPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WindowsClient"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <!-- Chat conversations list -->
+        <ListView x:Name="ConversationsList" Padding="16">
+            <!-- Sample conversation item -->
+            <ListViewItem>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Ellipse Grid.Column="0" Width="40" Height="40" Fill="Gray"/>
+                    <StackPanel Grid.Column="1" Margin="12,0">
+                        <TextBlock Text="Name" FontWeight="Bold"/>
+                        <TextBlock Text="Last message..." Foreground="Gray"/>
+                    </StackPanel>
+                </Grid>
+            </ListViewItem>
+        </ListView>
+
+        <!-- Floating "New Chat" button -->
+        <Button Width="60" 
+        Height="60"
+        CornerRadius="30"
+        Background="{ThemeResource SecondaryColor}"
+        Foreground="{ThemeResource ActionTextColor}"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Bottom"
+        Margin="24"
+        Click="NewChat_Click"
+        Padding="0"
+        BorderThickness="0">
+            <Button.Resources>
+                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{ThemeResource ActionTextColorValue}"/>
+                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{ThemeResource ActionTextColorValue}"/>
+                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource AccentColor}"/>
+                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource AccentColor}"/>
+            </Button.Resources>
+            <FontIcon Glyph="&#xE710;" FontSize="24"/>
+        </Button>
+    </Grid>
+</Page>

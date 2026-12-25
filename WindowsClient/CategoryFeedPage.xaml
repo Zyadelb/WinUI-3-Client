@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="WindowsClient.CategoryFeedPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WindowsClient"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- CONTENT -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="0"
+        Padding="24">
+        <!-- HERO SECTION (Profile-style) -->
+            <StackPanel Width="300"
+            Padding="0,32,0,24" 
+            Background="{ThemeResource AppBackgroundColor}"
+            CornerRadius="12"
+            HorizontalAlignment="Center">
+
+                <!-- Category Avatar -->
+                <Grid Width="120" 
+                        Height="120" 
+                        CornerRadius="60"
+                        Background="{ThemeResource PrimaryColor}"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,16">
+                    <FontIcon x:Name="CategoryIcon"
+                                Glyph="&#xE7F8;" 
+                                FontSize="56"
+                                Foreground="{ThemeResource NavigationTextColor}"/>
+                </Grid>
+
+                <!-- Category Name -->
+                <TextBlock x:Name="CategoryName"
+                            Text="Technology"
+                            FontSize="28"
+                            FontWeight="Bold"
+                            Foreground="{ThemeResource AppTextColor}"
+                            TextAlignment="Center"
+                            MaxWidth="200"
+                            TextWrapping="Wrap"
+                            Margin="0,0,0,12"/>
+
+                <!-- Subcategories OR Parent -->
+                <StackPanel x:Name="SubcategoriesContainer" 
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="8"
+                            Margin="0,0,0,8">
+                    <TextBlock x:Name="SubcategoriesText"
+                                Text="AI · Web Dev · Security"
+                                FontSize="14"
+                                Foreground="{ThemeResource AppTextColor}"
+                                MaxWidth="200"
+                                Opacity="0.7"
+                                TextWrapping="Wrap"
+                                TextAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Parent Category (for subcategories) -->
+                <Button x:Name="ParentCategoryButton"
+                        Visibility="Collapsed"
+                        Click="ParentCategory_Click"
+                        MaxWidth="200"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,8"
+                        Padding="8,4">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE72B;" 
+                                    FontSize="12"
+                                    Foreground="{ThemeResource AppTextColor}"
+                                    Opacity="0.7"/>
+                        <TextBlock x:Name="ParentCategoryText"
+                                    Text="Technology"
+                                    TextWrapping="Wrap"
+                                    FontSize="14"
+                                    Foreground="{ThemeResource AppTextColor}"
+                                    Opacity="0.7"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Post Count -->
+                <TextBlock x:Name="PostCount"
+                            Text="1,234 posts"
+                            FontSize="14"
+                            Foreground="{ThemeResource AppTextColor}"
+                            Opacity="0.6"
+                            TextAlignment="Center"
+                            Margin="0,0,0,20"/>
+
+                <!-- Subscribe Button -->
+                <Button x:Name="SubscribeButton"
+                        Content="Subscribe"
+                        Click="Subscribe_Click"
+                        Background="{ThemeResource SecondaryColor}"
+                        Foreground="{ThemeResource ActionTextColor}"
+                        BorderThickness="0"
+                        CornerRadius="20"
+                        Padding="32,12"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- POSTS FEED -->
+            <StackPanel Padding="200,25,200,0" Spacing="12">
+
+                <!-- Sample Post 1 -->
+                <Border Background="{ThemeResource AppBackgroundColor}"
+                        CornerRadius="12"
+                        Padding="16">
+                    <StackPanel Spacing="12">
+
+                        <!-- Post Header -->
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <!-- User Avatar -->
+                            <PersonPicture Width="40" 
+                                            Height="40"
+                                            ProfilePicture="ms-appx:///Assets/default-avatar.png"/>
+
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <!-- Username -->
+                                <TextBlock Text="@alice"
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource AppTextColor}"/>
+
+                                <!-- Timestamp -->
+                                <TextBlock Text="2 hours ago"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource AppTextColor}"
+                                            Opacity="0.6"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Post Content -->
+                        <TextBlock Text="Just tried the new AI model and it's incredible! The performance improvements are game-changing. Can't wait to integrate this into my projects."
+                                    FontSize="14"
+                                    Foreground="{ThemeResource AppTextColor}"
+                                    TextWrapping="Wrap"
+                                    LineHeight="20"/>
+
+                        <!-- Post Actions -->
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="0"
+                                    Click="Comment_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE8BD;" 
+                                                FontSize="16"
+                                                Foreground="{ThemeResource AppTextColor}"
+                                                Opacity="0.7"/>
+                                    <TextBlock Text="12"
+                                                FontSize="14"
+                                                Foreground="{ThemeResource AppTextColor}"
+                                                Opacity="0.7"
+                                                VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sample Post 2 -->
+                <Border Background="{ThemeResource AppBackgroundColor}"
+                        CornerRadius="12"
+                        Padding="16">
+                    <StackPanel Spacing="12">
+
+                        <!-- Post Header -->
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <PersonPicture Width="40" 
+                                            Height="40"
+                                            ProfilePicture="ms-appx:///Assets/default-avatar.png"/>
+
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="@bob"
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource AppTextColor}"/>
+
+                                <TextBlock Text="5 hours ago"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource AppTextColor}"
+                                            Opacity="0.6"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Post Content -->
+                        <TextBlock Text="What's everyone's favorite framework for building web apps in 2026? I'm torn between the classics and the new hotness."
+                                    FontSize="14"
+                                    Foreground="{ThemeResource AppTextColor}"
+                                    TextWrapping="Wrap"
+                                    LineHeight="20"/>
+
+                        <!-- Post Actions -->
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="0"
+                                    Click="Comment_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE8BD;" 
+                                                FontSize="16"
+                                                Foreground="{ThemeResource AppTextColor}"
+                                                Opacity="0.7"/>
+                                    <TextBlock Text="28"
+                                                FontSize="14"
+                                                Foreground="{ThemeResource AppTextColor}"
+                                                Opacity="0.7"
+                                                VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sample Post 3 -->
+                <Border Background="{ThemeResource AppBackgroundColor}"
+                        CornerRadius="12"
+                        Padding="16">
+                    <StackPanel Spacing="12">
+
+                        <!-- Post Header -->
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <PersonPicture Width="40" 
+                                            Height="40"
+                                            ProfilePicture="ms-appx:///Assets/default-avatar.png"/>
+
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="@carol"
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource AppTextColor}"/>
+
+                                <TextBlock Text="1 day ago"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource AppTextColor}"
+                                            Opacity="0.6"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Post Content -->
+                        <TextBlock Text="Security tip: Always use 2FA and regularly update your dependencies. Saw too many breaches this week that could have been prevented."
+                                    FontSize="14"
+                                    Foreground="{ThemeResource AppTextColor}"
+                                    TextWrapping="Wrap"
+                                    LineHeight="20"/>
+
+                        <!-- Post Actions -->
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="0"
+                                    Click="Comment_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE8BD;" 
+                                                FontSize="16"
+                                                Foreground="{ThemeResource AppTextColor}"
+                                                Opacity="0.7"/>
+                                    <TextBlock Text="45"
+                                                FontSize="14"
+                                                Foreground="{ThemeResource AppTextColor}"
+                                                Opacity="0.7"
+                                                VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

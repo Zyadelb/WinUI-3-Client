@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WindowsClient (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WindowsClient (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

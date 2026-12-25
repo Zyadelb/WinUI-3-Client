@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="WindowsClient.ProfilePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WindowsClient"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="16" Spacing="24">
+            <!-- Profile header -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Ellipse Grid.Column="0" Width="80" Height="80" Fill="Gray"/>
+
+                <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                    <TextBlock Text="Your Username" FontSize="24" FontWeight="Bold" Foreground="{ThemeResource AppTextColor}"/>
+                    <TextBlock Text="Your bio" Foreground="{ThemeResource AppTextColor}"/>
+                    <Button Content="Edit Profile" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Tabs for "Your Posts" and "Following" -->
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <Button Content="Your Posts" Foreground="{ThemeResource AppTextColor}"/>
+                <Button Content="Following" Foreground="{ThemeResource AppTextColor}"/>
+            </StackPanel>
+
+            <!-- Content area (switches between posts/following) -->
+            <Frame x:Name="ProfileContentFrame"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
