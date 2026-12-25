@@ -2,7 +2,7 @@
 
 The Windows desktop client for a longform social media platform: users and tiers, posts and collections of posts, threaded remarks, reactions and notifications.
 
-The front end was later rewritten as a SolidJS and TypeScript web client, which is where the work continued and improved: typed store, context and component layers. That version is in [SolidTS_Client](../SolidTS_Client).
+The front end was later rewritten as a SolidJS and TypeScript web client, which is where the work continued and improved: typed store, context and component layers. That version is in [SolidTS_Client](https://github.com/Zyadelb/SolidTS_Client)-.
 
 ## Status
 
@@ -30,8 +30,8 @@ The source was added to GitHub in December 2026.
 
 ## Related
 
-- [app_server](../app_server): the Postgres schema
-- [websocket_server](../websocket_server): the chat and calling server, in Odin
+- [app_server](https://github.com/Zyadelb/app_server): the Postgres schema
+- [websocket_server](https://github.com/Zyadelb/websocket_server): the chat and calling server, in Odin
 - [SolidTS_Client](../SolidTS_Client): the SolidJS rewrite of this client
 
 ## Running it
